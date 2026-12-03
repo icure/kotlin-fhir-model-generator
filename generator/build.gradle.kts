@@ -6,10 +6,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.text.SimpleDateFormat
 import java.util.*
 
-val mavenReleasesRepository: String by project
-val repoUsername: String by project
-val repoPassword: String by project
-
 plugins {
     alias(libs.plugins.kotlinJvm)
     alias(libs.plugins.kotlinSerialization)
@@ -58,13 +54,13 @@ publishing {
     }
 
     repositories {
+        // iCure's public Maven repository in Google Artifact Registry: anyone reads it anonymously.
+        // Credentials: artifactRegistryUsername / artifactRegistryPassword. the-forge passes _json_key_base64 and
+        // the base64 GCP_SA_KEY; by hand: oauth2accesstoken and `gcloud auth print-access-token`.
         maven {
-            name = "Taktik"
-            url = uri(mavenReleasesRepository)
-            credentials {
-                username = repoUsername
-                password = repoPassword
-            }
+            name = "artifactRegistry"
+            url = uri("https://europe-west1-maven.pkg.dev/taktik-icure/maven-icure-public")
+            credentials(PasswordCredentials::class)
         }
     }
 }

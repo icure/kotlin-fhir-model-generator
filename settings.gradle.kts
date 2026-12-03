@@ -22,7 +22,6 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven { url = uri("https://maven.taktik.be/content/groups/public") }
         maven { url = uri("https://jitpack.io") }
         maven {
             url = uri("https://maven.pkg.github.com/icure/charix")
